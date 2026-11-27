@@ -1,0 +1,6 @@
+{
+  "name": "HadirKu",
+  "description": "Aplikasi absensi harian dengan catat masuk/pulang, pengajuan izin/cuti, dan riwayat kehadiran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

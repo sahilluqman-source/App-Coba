@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">HadirKu</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_tagline">Absensi Cerdas, Kerja Lebih Teratur</string>
+    <string name="auth_subtitle">Catat kehadiran harian, pantau jam kerja, dan kelola pengajuan izin langsung dari ponsel Anda.</string>
+    <string name="auth_feature_realtime">Catat masuk dan pulang secara real-time</string>
+    <string name="auth_feature_summary">Rekap jam kerja dan ketepatan waktu otomatis</string>
+    <string name="auth_feature_cloud">Data tersimpan aman di cloud per akun</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_checking_session">Memeriksa sesi akun…</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_leave">Izin</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Home / Dashboard -->
+    <string name="home_greeting_morning">Selamat Pagi</string>
+    <string name="home_greeting_afternoon">Selamat Siang</string>
+    <string name="home_greeting_evening">Selamat Sore</string>
+    <string name="home_greeting_night">Selamat Malam</string>
+    <string name="home_status_not_checked_in">Belum Absen Masuk</string>
+    <string name="home_status_working">Sedang Bekerja</string>
+    <string name="home_status_finished">Absensi Hari Ini Selesai</string>
+    <string name="home_work_mode_label">Mode Kerja</string>
+    <string name="home_note_label">Catatan / Lokasi (opsional)</string>
+    <string name="home_note_placeholder">Contoh: Kantor Pusat Lt. 3</string>
+    <string name="home_checkout_note_label">Ringkasan Pekerjaan (opsional)</string>
+    <string name="home_checkout_note_placeholder">Contoh: Menyelesaikan laporan mingguan</string>
+    <string name="home_btn_check_in">Absen Masuk</string>
+    <string name="home_btn_check_out">Absen Pulang</string>
+    <string name="home_monthly_summary">Ringkasan Bulan Ini</string>
+    <string name="home_recent_activity">Aktivitas Terbaru</string>
+
+    <!-- History -->
+    <string name="history_title">Riwayat Kehadiran</string>
+    <string name="history_empty_title">Belum ada riwayat absensi</string>
+    <string name="history_empty_subtitle">Tekan Absen Masuk di Beranda untuk mulai mencatat kehadiran Anda.</string>
+
+    <!-- Leave -->
+    <string name="leave_title">Pengajuan Izin &amp; Cuti</string>
+    <string name="leave_fab_add">Ajukan Izin</string>
+    <string name="leave_empty_title">Belum ada pengajuan izin</string>
+    <string name="leave_empty_subtitle">Gunakan tombol Ajukan Izin untuk mencatat sakit, izin, cuti, atau dinas luar.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil &amp; Jadwal</string>
+    <string name="profile_save">Simpan Pengaturan</string>
+    <string name="profile_sign_out">Keluar Akun</string>
+
+    <!-- Generic -->
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_delete">Hapus</string>
+</resources>

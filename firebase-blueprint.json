@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Employee profile and daily shift schedule settings owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the employee."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Employee full display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Employee Google email address."
+        },
+        "department": {
+          "type": "string",
+          "description": "Department or division name."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Employee role or job title."
+        },
+        "workStartHour": {
+          "type": "integer",
+          "description": "Shift start hour (0-23)."
+        },
+        "workStartMinute": {
+          "type": "integer",
+          "description": "Shift start minute (0-59)."
+        },
+        "workEndHour": {
+          "type": "integer",
+          "description": "Shift end hour (0-23)."
+        },
+        "workEndMinute": {
+          "type": "integer",
+          "description": "Shift end minute (0-59)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "department",
+        "jobTitle",
+        "workStartHour",
+        "workStartMinute",
+        "workEndHour",
+        "workEndMinute",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily check-in and check-out attendance entry for an employee.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the employee."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO local date key YYYY-MM-DD used as document ID."
+        },
+        "checkInTimeMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds when employee checked in."
+        },
+        "checkOutTimeMs": {
+          "type": "integer",
+          "description": "Optional epoch milliseconds when employee checked out."
+        },
+        "workMode": {
+          "type": "string",
+          "enum": ["WFO", "WFH", "DINAS"],
+          "description": "Work mode for the shift."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ON_TIME", "LATE"],
+          "description": "Punctuality status evaluated at check-in."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional check-in note or location."
+        },
+        "checkOutNote": {
+          "type": "string",
+          "description": "Optional check-out summary note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "checkInTimeMs",
+        "workMode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Employee leave, sick, or permission request.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the employee."
+        },
+        "leaveType": {
+          "type": "string",
+          "enum": ["SAKIT", "IZIN", "CUTI", "DINAS"],
+          "description": "Category of leave request."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date in YYYY-MM-DD format."
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date in YYYY-MM-DD format."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Detailed reason for the leave request."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DIAJUKAN", "DISETUJUI", "DIBATALKAN"],
+          "description": "Current status of the leave request."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "leaveType",
+        "startDate",
+        "endDate",
+        "reason",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Per-user employee profile and shift preferences."
+    },
+    "/users/{userId}/attendances/{attendanceId}": {
+      "schema": {
+        "$ref": "#/entities/AttendanceRecord"
+      },
+      "description": "Per-user daily attendance check-in/check-out records."
+    },
+    "/users/{userId}/leaveRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/LeaveRequest"
+      },
+      "description": "Per-user leave, sick, and permission requests."
+    }
+  }
+}
